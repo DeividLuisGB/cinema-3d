@@ -76,7 +76,40 @@ for (let row = 0; row < 3; row++) {
 
 console.log(seats.length)
 
-// ===== 5. ANIMAÇÃO 
+// ===== 5. CLIQUE NO ASSENTO =====
+const raycaster = new THREE.Raycaster()
+const mouse = new THREE.Vector2()
+
+const originalPosition = new THREE.Vector3(0, 3, 6)
+const originalTarget = new THREE.Vector3(0, 0, 0)
+
+function resetCamera() {
+  camera.position.copy(originalPosition)
+  camera.lookAt(originalTarget)
+}
+
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    resetCamera()
+  }
+})
+
+window.addEventListener('click', (event) => {
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1
+
+  raycaster.setFromCamera(mouse, camera)
+  const hits = raycaster.intersectObjects(seats)
+
+  if (hits.length > 0) {
+    const seat = hits[0].object
+
+    camera.position.set(seat.position.x, seat.position.y + 1, seat.position.z)
+    camera.lookAt(0, 1, -5)
+  }
+})
+
+// ===== 6. ANIMAÇÃO 
 function animate() {
   requestAnimationFrame(animate)
   renderer.render(scene, camera)
