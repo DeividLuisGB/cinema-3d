@@ -1,7 +1,7 @@
 import './style.css'
 import * as THREE from 'three'
 
-// 1. Câmera, cena e renderer =====
+// ===== 1. CÂMERA, CENA E RENDERER 
 const scene = new THREE.Scene()
 const renderer = new THREE.WebGLRenderer()
 
@@ -14,14 +14,14 @@ const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerH
 camera.position.set(0, 3, 6)
 camera.lookAt(0, 0, 0)
 
-// 2. luzes do cenario =====
+// ===== 2. LUZES DO CENÁRIO 
 const light = new THREE.DirectionalLight(0xffffff, 2)
 light.position.set(3, 5, 4)
 scene.add(light)
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.5))
 
-//  3. Sala (chão, telas e paredes laterais) =====
+// ===== 3. SALA (chão, tela e paredes) 
 const floorGeometry = new THREE.PlaneGeometry(10, 10)
 const floorMaterial = new THREE.MeshStandardMaterial({ color: 0x555555 })
 const floor = new THREE.Mesh(floorGeometry, floorMaterial)
@@ -41,15 +41,30 @@ const backWall = new THREE.Mesh(backWallGeometry, backWallMaterial)
 backWall.position.set(0, 2, -5.2)
 scene.add(backWall)
 
+const leftWallGeometry = new THREE.PlaneGeometry(10, 6)
+const leftWallMaterial = new THREE.MeshStandardMaterial({ color: 0x222233 })
+const leftWall = new THREE.Mesh(leftWallGeometry, leftWallMaterial)
+leftWall.rotation.y = Math.PI / 2
+leftWall.position.set(-5, 2, 0)
+scene.add(leftWall)
 
+const rightWallGeometry = new THREE.PlaneGeometry(10, 6)
+const rightWallMaterial = new THREE.MeshStandardMaterial({ color: 0x222233 })
+const rightWall = new THREE.Mesh(rightWallGeometry, rightWallMaterial)
+rightWall.rotation.y = -Math.PI / 2
+rightWall.position.set(5, 2, 0)
+scene.add(rightWall)
 
-// 4. Assentos =====
+// ===== 4. ASSENTOS 
+const seats = []
+
 function createSeat(x, z) {
   const geometry = new THREE.BoxGeometry(0.8, 0.6, 0.8)
   const material = new THREE.MeshStandardMaterial({ color: 0x8b1a1a })
   const seat = new THREE.Mesh(geometry, material)
   seat.position.set(x, -0.7, z)
   scene.add(seat)
+  seats.push(seat)
   return seat
 }
 
@@ -59,7 +74,9 @@ for (let row = 0; row < 3; row++) {
   }
 }
 
-//  5. animação =====
+console.log(seats.length)
+
+// ===== 5. ANIMAÇÃO 
 function animate() {
   requestAnimationFrame(animate)
   renderer.render(scene, camera)
