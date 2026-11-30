@@ -53,8 +53,10 @@ function createSeat(x, z) {
   return seat
 }
 
-for (let i = 0; i < 5; i++) {
-  createSeat(i - 2, 2)
+for (let row = 0; row < 3; row++) {
+  for (let col = 0; col < 5; col++) {
+    createSeat(col - 2, 3 - row * 1.5)
+  }
 }
 
 //  5. animação =====
