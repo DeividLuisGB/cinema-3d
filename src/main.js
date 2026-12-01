@@ -74,8 +74,6 @@ for (let row = 0; row < 3; row++) {
   }
 }
 
-console.log(seats.length)
-
 // ===== 5. CLIQUE NO ASSENTO =====
 const raycaster = new THREE.Raycaster()
 const mouse = new THREE.Vector2()
@@ -83,9 +81,12 @@ const mouse = new THREE.Vector2()
 const originalPosition = new THREE.Vector3(0, 3, 6)
 const originalTarget = new THREE.Vector3(0, 0, 0)
 
+let targetPosition = null
+const lookAtPoint = new THREE.Vector3(0, 0, 0)
+
 function resetCamera() {
-  camera.position.copy(originalPosition)
-  camera.lookAt(originalTarget)
+  targetPosition = originalPosition.clone()
+  lookAtPoint.copy(originalTarget)
 }
 
 window.addEventListener('keydown', (event) => {
@@ -104,14 +105,20 @@ window.addEventListener('click', (event) => {
   if (hits.length > 0) {
     const seat = hits[0].object
 
-    camera.position.set(seat.position.x, seat.position.y + 1, seat.position.z)
-    camera.lookAt(0, 1, -5)
+    targetPosition = new THREE.Vector3(seat.position.x, seat.position.y + 1, seat.position.z)
+    lookAtPoint.set(0, 1, -5)
   }
 })
 
-// ===== 6. ANIMAÇÃO 
+// ===== 6. ANIMAÇÃO =====
 function animate() {
   requestAnimationFrame(animate)
+
+  if (targetPosition) {
+    camera.position.lerp(targetPosition, 0.05)
+    camera.lookAt(lookAtPoint)
+  }
+
   renderer.render(scene, camera)
 }
 
