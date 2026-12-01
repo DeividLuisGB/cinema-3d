@@ -56,11 +56,25 @@ rightWall.position.set(5, 2, 0)
 scene.add(rightWall)
 
 // ===== 4. ASSENTOS 
+// ===== 4. ASSENTOS =====
+const SEAT_COLOR = 0x8b1a1a
+const SELECTED_COLOR = 0xf2b705
+
+const seatData = []
+
+for (let row = 0; row < 3; row++) {
+  for (let col = 0; col < 5; col++) {
+    seatData.push({ id: (row + 1) + '-' + (col + 1), row: row, col: col, status: 'free' })
+  }
+}
+
+console.log(seatData)
+
 const seats = []
 
 function createSeat(x, z) {
   const geometry = new THREE.BoxGeometry(0.8, 0.6, 0.8)
-  const material = new THREE.MeshStandardMaterial({ color: 0x8b1a1a })
+  const material = new THREE.MeshStandardMaterial({ color: SEAT_COLOR })
   const seat = new THREE.Mesh(geometry, material)
   seat.position.set(x, -0.7, z)
   scene.add(seat)
@@ -82,11 +96,17 @@ const originalPosition = new THREE.Vector3(0, 3, 6)
 const originalTarget = new THREE.Vector3(0, 0, 0)
 
 let targetPosition = null
+let selectedSeat = null
 const lookAtPoint = new THREE.Vector3(0, 0, 0)
 
 function resetCamera() {
   targetPosition = originalPosition.clone()
   lookAtPoint.copy(originalTarget)
+
+  if (selectedSeat) {
+    selectedSeat.material.color.set(SEAT_COLOR)
+    selectedSeat = null
+  }
 }
 
 window.addEventListener('keydown', (event) => {
@@ -102,14 +122,19 @@ window.addEventListener('click', (event) => {
   raycaster.setFromCamera(mouse, camera)
   const hits = raycaster.intersectObjects(seats)
 
-  if (hits.length > 0) {
+   if (hits.length > 0) {
     const seat = hits[0].object
+
+    if (selectedSeat) {
+      selectedSeat.material.color.set(SEAT_COLOR)
+    }
+    selectedSeat = seat
+    seat.material.color.set(SELECTED_COLOR)
 
     targetPosition = new THREE.Vector3(seat.position.x, seat.position.y + 1, seat.position.z)
     lookAtPoint.set(0, 1, -5)
   }
 })
-
 // ===== 6. ANIMAÇÃO =====
 function animate() {
   requestAnimationFrame(animate)
