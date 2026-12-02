@@ -1,5 +1,6 @@
 # Cinema 3D
 
+![Sala de cinema 3D](docs/imagens/sala.png)
 Sala de cinema em 3D no navegador, onde o cliente escolhe um assento e vê a tela do ponto de vista dele.
 
 ## O que ele faz
